@@ -3,6 +3,13 @@
 
 export const certificates = [
   {
+    title: "Full Stack Generative and Agentic AI with Python",
+    issuer: "Udemy",
+    date: "2026-04-06",
+    Img: "/Portfolio-Website/certificates/UC-de1f5146-8891-4964-ac80-164ef2342284.png",
+    Pdf: "/Portfolio-Website/certificates/UC-de1f5146-8891-4964-ac80-164ef2342284.pdf",
+  },
+  {
     title: "0-100 Full Stack Web Development Course",
     issuer: "100xDevs",
     date: "2025-08-27",
@@ -11,4 +18,3 @@ export const certificates = [
 ];
 
 export default certificates;
-

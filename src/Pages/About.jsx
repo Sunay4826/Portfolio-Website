@@ -1,18 +1,43 @@
-import React, { useEffect, memo, useMemo } from "react";
+import { useEffect, memo, useMemo } from "react";
 import {
   FileText,
   Code,
   Award,
-  Globe,
   ArrowUpRight,
   Sparkles,
-  UserCheck,
 } from "lucide-react";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import profile from "../data/profile";
 import localProjects from "../data/projects";
 import localCertificates from "../data/certificates";
+
+const skillGroups = [
+  {
+    title: "Languages",
+    skills: ["C", "C++", "JavaScript", "TypeScript", "Python", "SQL", "HTML5", "CSS3"],
+  },
+  {
+    title: "Frontend & UI",
+    skills: ["React.js", "Next.js", "Tailwind CSS", "shadcn/ui", "Material UI", "Responsive Design"],
+  },
+  {
+    title: "Backend & APIs",
+    skills: ["Node.js", "Express.js", "Hono", "REST API Design", "JWT Authentication", "Role-Based Access Control"],
+  },
+  {
+    title: "Databases & Cloud",
+    skills: ["MongoDB", "PostgreSQL", "Prisma ORM", "Vercel", "Cloudflare Workers", "AWS S3"],
+  },
+  {
+    title: "AI & LLM Engineering",
+    skills: ["RAG", "LangChain", "HuggingFace", "Gradio", "QLoRA Fine-Tuning", "LLM Agents", "Multi-Modal AI", "Google Gemini"],
+  },
+  {
+    title: "Tools & CS Fundamentals",
+    skills: ["Git", "GitHub", "Postman", "VS Code", "Linux Shell", "DSA", "DBMS", "Operating Systems", "Computer Networks"],
+  },
+];
 
 // Memoized Components
 const Header = memo(() => (
@@ -35,42 +60,6 @@ const Header = memo(() => (
       Transforming ideas into digital experiences
       <Sparkles className="w-5 h-5 text-purple-400" />
     </p>
-  </div>
-));
-
-const ProfileImage = memo(() => (
-  <div className="flex justify-end items-center sm:p-12 sm:py-0 sm:pb-0 p-0 py-2 pb-2">
-    <div className="relative group" data-aos="fade-up" data-aos-duration="1000">
-      {/* Optimized gradient backgrounds with reduced complexity for mobile */}
-      <div className="absolute -inset-6 opacity-[25%] z-0 hidden sm:block">
-        <div className="absolute inset-0 bg-gradient-to-r from-violet-600 via-indigo-500 to-purple-600 rounded-full blur-2xl animate-spin-slower" />
-        <div className="absolute inset-0 bg-gradient-to-l from-fuchsia-500 via-rose-500 to-pink-600 rounded-full blur-2xl animate-pulse-slow opacity-50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-blue-600 via-cyan-500 to-teal-400 rounded-full blur-2xl animate-float opacity-50" />
-      </div>
-      <div className="relative">
-        <div className="w-72 h-72 sm:w-80 sm:h-80 rounded-full overflow-hidden shadow-[0_0_40px_rgba(120,119,198,0.3)] transform transition-all duration-700 group-hover:scale-105">
-          <div className="absolute inset-0 border-4 border-white/20 rounded-full z-20 transition-all duration-700 group-hover:border-white/40 group-hover:scale-105" />
-
-          {/* Optimized overlay effects - disabled on mobile */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40 z-10 transition-opacity duration-700 group-hover:opacity-0 hidden sm:block" />
-          <div className="absolute inset-0 bg-gradient-to-t from-purple-500/20 via-transparent to-blue-500/20 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 hidden sm:block" />
-
-          <img
-            src="/Portfolio-Website/profile.jpg"
-            alt="Profile"
-            className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:rotate-2"
-            loading="lazy"
-          />
-
-          {/* Advanced hover effects - desktop only */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-700 z-20 hidden sm:block">
-            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-            <div className="absolute inset-0 bg-gradient-to-bl from-transparent via-white/10 to-transparent transform translate-y-full group-hover:-translate-y-full transition-transform duration-1000 delay-100" />
-            <div className="absolute inset-0 rounded-full border-8 border-white/10 scale-0 group-hover:scale-100 transition-transform duration-700 animate-pulse-slow" />
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 ));
 
@@ -128,7 +117,7 @@ const StatCard = memo(
 
 const AboutPage = () => {
   // Memoized calculations
-  const { totalProjects, totalCertificates, YearExperience } = useMemo(() => {
+  const { totalProjects, totalCertificates } = useMemo(() => {
     const storedProjects = JSON.parse(localStorage.getItem("projects") || "[]");
     const storedCertificates = JSON.parse(
       localStorage.getItem("certificates") || "[]"
@@ -138,20 +127,9 @@ const AboutPage = () => {
     const effectiveProjects = (localProjects && localProjects.length) ? localProjects : storedProjects;
     const effectiveCertificates = (localCertificates && localCertificates.length) ? localCertificates : storedCertificates;
 
-    const startDate = new Date("2021-11-06");
-    const today = new Date();
-    const experience =
-      today.getFullYear() -
-      startDate.getFullYear() -
-      (today <
-      new Date(today.getFullYear(), startDate.getMonth(), startDate.getDate())
-        ? 1
-        : 0);
-
     return {
       totalProjects: effectiveProjects.length,
       totalCertificates: effectiveCertificates.length,
-      YearExperience: experience,
     };
   }, []);
 
@@ -204,13 +182,13 @@ const AboutPage = () => {
 
   return (
     <div
-      className="h-auto pb-[10%] text-white overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%] mt-10 sm-mt-0"
+      className="h-auto pb-[10%] text-white overflow-hidden px-[5%] sm:px-[5%] lg:px-[8%] mt-10 sm:mt-0"
       id="About"
     >
       <Header />
 
-      <div className="w-full mx-auto pt-8 sm:pt-12 relative">
-        <div className="flex flex-col-reverse lg:grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div className="w-full max-w-7xl mx-auto pt-8 sm:pt-12 relative">
+        <div className="mx-auto max-w-5xl">
           <div className="space-y-6 text-center lg:text-left">
             <h2
               className="text-3xl sm:text-4xl lg:text-5xl font-bold"
@@ -229,111 +207,90 @@ const AboutPage = () => {
               </span>
             </h2>
 
-            {/* Skills Section */}
-            <div
-              className="space-y-6 pb-6"
+            <p
+              className="mx-auto max-w-4xl text-base sm:text-lg text-gray-300 leading-relaxed text-left lg:mx-0"
               data-aos="fade-right"
               data-aos-duration="1400"
             >
-              <h3 className="text-xl sm:text-2xl font-semibold text-gray-200">
-                Technical Skills
-              </h3>
-              
-              {/* Languages */}
-              <div className="space-y-3">
-                <h4 className="text-lg font-medium text-[#a855f7]">Languages</h4>
-                <div className="flex flex-wrap gap-2">
-                  {["C", "C++", "JavaScript", "Python (Basic)", "SQL", "HTML", "CSS", "Tailwind"].map((skill, index) => (
-                    <span
-                      key={index}
-                      className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-sm text-gray-300 hover:bg-white/10 transition-all duration-300"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              {profile.bio ||
+                "Short bio about who you are, your focus, and what you build."}
+            </p>
 
-              {/* Developer Tools */}
-              <div className="space-y-3">
-                <h4 className="text-lg font-medium text-[#a855f7]">Developer Tools</h4>
-                <div className="flex flex-wrap gap-2">
-                  {["Git/GitHub", "Postman", "VS Code", "Linux Shell", "PgAdmin", "MongoDB Compass"].map((skill, index) => (
-                    <span
-                      key={index}
-                      className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-sm text-gray-300 hover:bg-white/10 transition-all duration-300"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Frameworks */}
-              <div className="space-y-3">
-                <h4 className="text-lg font-medium text-[#a855f7]">Frameworks</h4>
-                <div className="flex flex-wrap gap-2">
-                  {["React.js", "Node.js", "Express.js", "Tailwind CSS"].map((skill, index) => (
-                    <span
-                      key={index}
-                      className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-sm text-gray-300 hover:bg-white/10 transition-all duration-300"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Databases & Cloud */}
-              <div className="space-y-3">
-                <h4 className="text-lg font-medium text-[#a855f7]">Databases & Cloud</h4>
-                <div className="flex flex-wrap gap-2">
-                  {["MongoDB", "PostgreSQL", "Firebase"].map((skill, index) => (
-                    <span
-                      key={index}
-                      className="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-sm text-gray-300 hover:bg-white/10 transition-all duration-300"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <p
-              className="text-base sm:text-lg lg:text-xl text-gray-400 leading-relaxed text-justify pb-4 sm:pb-0"
+            <div
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
               data-aos="fade-right"
               data-aos-duration="1500"
             >
-              {profile.bio || "Short bio about who you are, your focus, and what you build."}
-            </p>
+              {statsData.map((stat) => (
+                <StatCard key={stat.label} {...stat} />
+              ))}
+            </div>
 
-            <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 lg:gap-4 lg:px-0 w-full">
-              <a href="#Portofolio" className="w-full lg:w-auto">
+            <div className="flex flex-col sm:flex-row items-center lg:items-start gap-4 w-full">
+              <a href="#Portofolio" className="w-full sm:w-auto">
                 <button
                   data-aos="fade-up"
                   data-aos-duration="800"
-                  className="w-full lg:w-auto sm:px-6 py-2 sm:py-3 rounded-lg border border-[#a855f7]/50 text-[#a855f7] font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center lg:justify-start gap-2 hover:bg-[#a855f7]/10 animate-bounce-slow delay-200"
+                  className="w-full sm:w-auto px-6 py-3 rounded-lg border border-[#a855f7]/50 text-[#a855f7] font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2 hover:bg-[#a855f7]/10"
                 >
                   <Code className="w-4 h-4 sm:w-5 sm:h-5" /> View Projects
                 </button>
               </a>
+              {profile.resumeUrl && (
+                <a href={profile.resumeUrl} type="application/pdf" className="w-full sm:w-auto">
+                  <button
+                    data-aos="fade-up"
+                    data-aos-duration="900"
+                    className="w-full sm:w-auto px-6 py-3 rounded-lg border border-white/10 text-gray-200 font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2 hover:bg-white/10"
+                  >
+                    <FileText className="w-4 h-4 sm:w-5 sm:h-5" /> View Resume
+                  </button>
+                </a>
+              )}
             </div>
           </div>
-
-          <ProfileImage />
         </div>
 
-        <a href="#Portofolio">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-16 cursor-pointer">
-            {statsData.map((stat) => (
-              <StatCard key={stat.label} {...stat} />
+        <div
+          className="mt-16 space-y-6"
+          data-aos="fade-up"
+          data-aos-duration="1200"
+        >
+          <div className="text-center">
+            <h3 className="text-2xl sm:text-3xl font-semibold text-gray-100">
+              Technical Skills
+            </h3>
+            <p className="mt-2 text-sm sm:text-base text-gray-400">
+              A focused stack for building AI-assisted, production-ready web applications.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            {skillGroups.map((group) => (
+              <div
+                key={group.title}
+                className="rounded-lg border border-white/10 bg-white/[0.035] p-5 backdrop-blur-sm"
+              >
+                <h4 className="mb-4 text-lg font-semibold text-[#a855f7]">
+                  {group.title}
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-full text-sm text-gray-300 hover:bg-white/10 transition-all duration-300"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
-        </a>
+        </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         @keyframes float {
           0%,
           100% {

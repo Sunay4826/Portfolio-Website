@@ -1,122 +1,139 @@
-# Sunay Revad - Portfolio Website
+# Sunay Revad Portfolio
 
-A modern, responsive portfolio website showcasing my skills as a MERN Stack Developer and DSA enthusiast.
+A responsive personal portfolio built with React and Vite. It highlights my Generative AI software development work, featured projects, certifications, resume, and contact links.
 
-## 🚀 Live Demo
+## Live Site
 
 [View Portfolio](https://sunay4826.github.io/Portfolio-Website/)
 
-## 👨‍💻 About Me
+## About
 
-- **Name**: Sunay Revad
-- **Role**: MERN Stack Developer • DSA Enthusiast
-- **Education**: Undergraduate at DAIICT majoring in ICT
-- **Location**: Gandhinagar, Gujarat, India
-- **Email**: sunayrevad2005@gmail.com
+- **Name:** Sunay Revad
+- **Role:** Generative AI Software Developer • DSA Enthusiast
+- **Education:** B.Tech ICT student at DA-IICT
+- **Email:** sunayrevad2005@gmail.com
+- **Portfolio:** [sunay4826.github.io/Portfolio-Website](https://sunay4826.github.io/Portfolio-Website)
 
-## 🛠️ Tech Stack
+## Tech Stack
 
-- **Frontend**: React.js, HTML5, CSS3, Tailwind CSS
-- **Backend**: Node.js, Express.js
-- **Database**: MongoDB
-- **Other**: JavaScript, C/C++, Python
-- **Tools**: Git, GitHub, Vite
+- **Frontend:** React, Vite, React Router, Tailwind CSS
+- **UI & Motion:** Material UI, Lucide React, Framer Motion, AOS, SweetAlert2
+- **Languages:** JavaScript, TypeScript, Python, C, C++, SQL
+- **Tools:** Git, GitHub, Postman, VS Code, npm
+- **Deployment:** GitHub Pages
 
-## ✨ Features
+## Features
 
-- **Responsive Design**: Works perfectly on all devices
-- **Modern UI/UX**: Clean, professional interface with smooth animations
-- **Project Showcase**: Display of personal projects with live demos
-- **Certificate Gallery**: Professional achievements and certifications
-- **Contact Form**: Direct email integration
-- **Social Links**: LinkedIn and GitHub integration
-- **Dark Theme**: Elegant dark color scheme
+- Responsive single-page portfolio layout
+- Animated welcome screen and background visuals
+- Project showcase with detail pages
+- Certificate gallery with image and PDF support
+- Resume link from the public assets folder
+- Centralized profile, project, and certificate data
+- GitHub Pages routing support through Vite base config
 
-## 📁 Project Structure
+## Featured Projects
 
-```
+- **Brochure:** Website-to-brochure generator with smart RAG mode, Gemini, Cheerio, Zod, and Next.js.
+- **SkyLynx:** MERN flight booking system with role-based workflows, REST APIs, and responsive booking flows.
+- **AI Finance Platform:** AI-powered finance dashboard using Next.js, Prisma, PostgreSQL, Clerk, Gemini, AWS S3, and Vercel.
+- **Remote Blogging Platform:** Full-stack blogging platform with Hono, Prisma, PostgreSQL, Cloudflare Workers, and Vercel.
+- **Advanced PiPify:** Picture-in-picture productivity tool built with Python and Streamlit.
+- **Movie Recommendation System:** Streamlit recommendation app using content-based and collaborative filtering.
+
+## Project Structure
+
+```text
+public/
+├── certificates/       # Certificate images and PDFs
+├── projects/           # Project screenshots and artwork
+├── profile.jpg         # Profile image
+└── Sunay_Revad_Resume.pdf
+
 src/
-├── components/          # Reusable UI components
-├── Pages/              # Main page components
+├── Pages/              # Main page sections
+├── components/         # Reusable UI components
 ├── data/               # Profile, projects, and certificates data
-├── assets/             # Static assets
-└── firebase.js         # Firebase configuration
+├── App.jsx             # Routes and page composition
+├── index.css           # Global styles
+└── main.jsx            # React entry point
 ```
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- npm or yarn
+
+- Node.js 18 or newer
+- npm
 
 ### Installation
-1. Clone the repository
-```bash
-git clone https://github.com/Sunay4826/Portfolio.git
-cd Portfolio
-```
 
-2. Install dependencies
 ```bash
+git clone https://github.com/Sunay4826/Portfolio-Website.git
+cd Portfolio-Website
 npm install
 ```
 
-3. Run development server
+### Development
+
 ```bash
 npm run dev
 ```
 
-4. Build for production
+### Production Build
+
 ```bash
 npm run build
 ```
 
-## 📝 Customization
+### Preview Production Build
 
-### Update Personal Information
-Edit `src/data/profile.js`:
-- Name, role, bio
-- Social media links
-- Skills and expertise
+```bash
+npm run preview
+```
 
-### Add Projects
-Edit `src/data/projects.js`:
-- Project title and description
-- Tech stack used
-- Live demo and GitHub links
-- Add project images to `public/projects/`
+### Lint
 
-### Add Certificates
-Edit `src/data/certificates.js`:
-- Certificate details
-- Add certificate images to `public/certificates/`
+```bash
+npm run lint
+```
 
-## 🌐 Deployment
+## Customization
 
-This portfolio is automatically deployed to GitHub Pages using GitHub Actions.
+Update personal information in `src/data/profile.js`.
 
-### Manual Deployment
-1. Build the project: `npm run build`
-2. Deploy the `dist/` folder to your hosting service
+Update portfolio projects in `src/data/projects.js` and add project images to `public/projects/`.
 
-### GitHub Pages Setup
-1. Go to repository Settings → Pages
-2. Source: Deploy from a branch
-3. Branch: `gh-pages`
-4. Folder: `/ (root)`
+Update certificates in `src/data/certificates.js` and add certificate images or PDFs to `public/certificates/`.
 
-## 📱 Contact
+The app is configured for GitHub Pages with:
 
-- **Email**: sunayrevad2005@gmail.com
-- **LinkedIn**: [Sunay Revad](https://www.linkedin.com/in/sunay-revad-564a22343/)
-- **GitHub**: [@Sunay4826](https://github.com/Sunay4826)
+```js
+base: "/Portfolio-Website/"
+```
 
-## 📄 License
+If you deploy to a different repository or domain path, update `vite.config.js`, `BrowserRouter` basename in `src/App.jsx`, and any public asset URLs that include `/Portfolio-Website/`.
+
+## Deployment
+
+Build the project and deploy the generated `dist/` folder:
+
+```bash
+npm run build
+```
+
+For GitHub Pages, publish the production build to the configured Pages branch or workflow for this repository.
+
+## Contact
+
+- **Email:** [sunayrevad2005@gmail.com](mailto:sunayrevad2005@gmail.com)
+- **LinkedIn:** [Sunay Revad](https://www.linkedin.com/in/sunay-revad-564a22343/)
+- **GitHub:** [@Sunay4826](https://github.com/Sunay4826)
+
+## License
 
 This project is open source and available under the MIT License.
 
 ---
 
-**Built with ❤️ by Sunay Revad**
-
-# Updated at Thu Aug 28 02:10:35 IST 2025
+Built by Sunay Revad.

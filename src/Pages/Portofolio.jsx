@@ -1,6 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
-import { db, collection } from "../firebase";
-import { getDocs } from "firebase/firestore";
+import { useEffect, useState, useCallback } from "react";
 import localProjects from "../data/projects";
 import localCertificates from "../data/certificates";
 import PropTypes from "prop-types";
@@ -15,7 +13,7 @@ import CardProject from "../components/CardProject";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import Certificate from "../components/Certificate";
-import { Code, Award, Boxes } from "lucide-react";
+import { Code, Award } from "lucide-react";
 
 // Separate ShowMore/ShowLess button component
 const ToggleButton = ({ onClick, isShowingMore }) => (
@@ -122,42 +120,12 @@ export default function FullWidthTabs() {
 
   const fetchData = useCallback(async () => {
     try {
-      let projectData = [];
-      let certificateData = [];
-
-      if (localProjects && localProjects.length) {
-        projectData = localProjects.map((p, idx) => ({ id: p.id || String(idx), TechStack: [], ...p }));
-      }
-      if (localCertificates && localCertificates.length) {
-        certificateData = localCertificates;
-      }
-
-      // Fallback to Firebase if local datasets are empty
-      if (!projectData.length || !certificateData.length) {
-        const projectCollection = collection(db, "projects");
-        const certificateCollection = collection(db, "certificates");
-
-        const [projectSnapshot, certificateSnapshot] = await Promise.all([
-          !projectData.length ? getDocs(projectCollection) : Promise.resolve(null),
-          !certificateData.length ? getDocs(certificateCollection) : Promise.resolve(null),
-        ]);
-
-        if (projectSnapshot) {
-          projectData = projectSnapshot.docs.map((doc) => ({
-            id: doc.id,
-            ...doc.data(),
-            TechStack: doc.data().TechStack || [],
-          }));
-        }
-        if (certificateSnapshot) {
-          certificateData = certificateSnapshot.docs.map((doc) => doc.data());
-        }
-      }
+      const projectData = localProjects.map((p, idx) => ({ id: p.id || String(idx), TechStack: [], ...p }));
+      const certificateData = localCertificates;
 
       setProjects(projectData);
       setCertificates(certificateData);
 
-      // Store in localStorage
       localStorage.setItem("projects", JSON.stringify(projectData));
       localStorage.setItem("certificates", JSON.stringify(certificateData));
     } catch (error) {

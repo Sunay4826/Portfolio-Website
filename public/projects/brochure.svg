@@ -1,0 +1,113 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" rx="28" fill="#f8fbff"/>
+  <path d="M0 277L498 720H0V277Z" fill="#2563eb"/>
+  <path d="M1004 0H1200V176L1004 0Z" fill="#082b5f"/>
+  <path d="M114 58H116M134 58H136M154 58H156M174 58H176M194 58H196M114 78H116M134 78H136M154 78H156M174 78H176M194 78H196M114 98H116M134 98H136M154 98H156M174 98H176M194 98H196" stroke="#dbe7fb" stroke-width="6" stroke-linecap="round"/>
+  <path d="M1092 586H1094M1112 586H1114M1132 586H1134M1152 586H1154M1172 586H1174M1092 606H1094M1112 606H1114M1132 606H1134M1152 606H1154M1172 606H1174M1092 626H1094M1112 626H1114M1132 626H1134M1152 626H1154M1172 626H1174" stroke="#dbe7fb" stroke-width="6" stroke-linecap="round"/>
+
+  <g transform="translate(76 104)">
+    <rect x="0" y="406" width="552" height="18" rx="9" fill="#6b7280"/>
+    <rect x="58" y="0" width="444" height="398" rx="18" fill="#111827"/>
+    <rect x="74" y="18" width="412" height="354" rx="10" fill="#ffffff"/>
+    <rect x="240" y="18" width="78" height="14" rx="7" fill="#111827"/>
+    <rect x="100" y="46" width="36" height="36" rx="8" fill="#dbeafe"/>
+    <path d="M106 61L118 54L130 61M106 61L118 68L130 61M118 68V78" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="144" y="69" fill="#0f172a" font-family="Inter, Poppins, Arial, sans-serif" font-size="18" font-weight="800">AcmeTech</text>
+    <text x="310" y="68" fill="#0f172a" font-family="Inter, Poppins, Arial, sans-serif" font-size="10" font-weight="500">Home</text>
+    <text x="350" y="68" fill="#0f172a" font-family="Inter, Poppins, Arial, sans-serif" font-size="10" font-weight="500">Solutions</text>
+    <text x="412" y="68" fill="#0f172a" font-family="Inter, Poppins, Arial, sans-serif" font-size="10" font-weight="500">About</text>
+    <rect x="426" y="49" width="46" height="24" rx="4" fill="#2563eb"/>
+    <text x="437" y="65" fill="#ffffff" font-family="Inter, Poppins, Arial, sans-serif" font-size="9" font-weight="700">Contact</text>
+
+    <text x="100" y="124" fill="#2563eb" font-family="Inter, Poppins, Arial, sans-serif" font-size="13" font-weight="800">BROCHURE</text>
+    <text x="100" y="156" fill="#0f172a" font-family="Inter, Poppins, Arial, sans-serif" font-size="27" font-weight="900">Intelligent Solutions</text>
+    <text x="100" y="188" fill="#0f172a" font-family="Inter, Poppins, Arial, sans-serif" font-size="27" font-weight="900">That Drive Results</text>
+    <text x="100" y="224" fill="#334155" font-family="Inter, Poppins, Arial, sans-serif" font-size="14" font-weight="500">Empowering businesses with AI-driven solutions</text>
+    <text x="100" y="246" fill="#334155" font-family="Inter, Poppins, Arial, sans-serif" font-size="14" font-weight="500">to automate workflows, unlock insights and</text>
+    <text x="100" y="268" fill="#334155" font-family="Inter, Poppins, Arial, sans-serif" font-size="14" font-weight="500">accelerate growth.</text>
+    <rect x="100" y="292" width="110" height="32" rx="5" fill="#2563eb"/>
+    <text x="118" y="312" fill="#ffffff" font-family="Inter, Poppins, Arial, sans-serif" font-size="10" font-weight="800">Download Brochure</text>
+
+    <rect x="346" y="114" width="138" height="164" rx="3" fill="#f8fafc" filter="url(#shadow)"/>
+    <path d="M346 114H484V278H346V114Z" fill="#f8fafc"/>
+    <path d="M428 114H484V278H380L428 114Z" fill="#082b5f"/>
+    <path d="M484 114L430 278H484V114Z" fill="#dbeafe"/>
+    <text x="374" y="180" fill="#ffffff" font-family="Inter, Poppins, Arial, sans-serif" font-size="14" font-weight="800">Intelligent</text>
+    <text x="374" y="204" fill="#ffffff" font-family="Inter, Poppins, Arial, sans-serif" font-size="14" font-weight="800">Solutions for a</text>
+    <text x="374" y="228" fill="#ffffff" font-family="Inter, Poppins, Arial, sans-serif" font-size="14" font-weight="800">Smarter Future</text>
+    <rect x="88" y="344" width="396" height="50" fill="#f1f5f9"/>
+    <circle cx="120" cy="369" r="20" fill="#dbeafe"/>
+    <path d="M110 378V365M120 378V356M130 378V360" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+    <text x="148" y="363" fill="#0f172a" font-family="Inter, Poppins, Arial, sans-serif" font-size="12" font-weight="800">AI-Powered</text>
+    <text x="148" y="381" fill="#475569" font-family="Inter, Poppins, Arial, sans-serif" font-size="9" font-weight="600">Automate and optimize.</text>
+    <circle cx="270" cy="369" r="20" fill="#dbeafe"/>
+    <path d="M270 356L282 362V373C282 381 270 386 270 386C270 386 258 381 258 373V362L270 356Z" stroke="#2563eb" stroke-width="3"/>
+    <text x="302" y="363" fill="#0f172a" font-family="Inter, Poppins, Arial, sans-serif" font-size="12" font-weight="800">Secure</text>
+    <text x="302" y="381" fill="#475569" font-family="Inter, Poppins, Arial, sans-serif" font-size="9" font-weight="600">Built to scale.</text>
+  </g>
+
+  <g transform="translate(594 76)">
+    <text x="166" y="0" fill="#0f2c5c" font-family="Inter, Poppins, Arial, sans-serif" font-size="42" font-weight="900">RAG PIPELINE</text>
+    <rect x="212" y="24" width="84" height="5" rx="2.5" fill="#2563eb"/>
+
+    <g transform="translate(8 112)" fill="#0f172a" font-family="Inter, Poppins, Arial, sans-serif">
+      <text x="0" y="0" font-size="16" font-weight="900">1. Document</text>
+      <text x="12" y="24" font-size="16" font-weight="900">Ingestion</text>
+      <text x="0" y="162" font-size="15" font-weight="500">Load documents</text>
+      <text x="8" y="184" font-size="15" font-weight="500">from various</text>
+      <text x="28" y="206" font-size="15" font-weight="500">sources.</text>
+      <path d="M20 52H70L94 76V124H20V52Z" fill="#f8fbff" stroke="#0f2c5c" stroke-width="3"/>
+      <path d="M70 52V76H94M38 78H66M38 98H78M38 118H76" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <g transform="translate(170 112)" fill="#0f172a" font-family="Inter, Poppins, Arial, sans-serif">
+      <text x="0" y="0" font-size="16" font-weight="900">2. Embedding</text>
+      <text x="8" y="24" font-size="16" font-weight="900">Generation</text>
+      <circle cx="28" cy="76" r="7" fill="#2563eb"/><circle cx="58" cy="76" r="7" fill="#2563eb"/><circle cx="88" cy="76" r="7" stroke="#2563eb" stroke-width="4"/>
+      <circle cx="28" cy="104" r="7" fill="#2563eb"/><circle cx="58" cy="104" r="7" fill="#2563eb"/><circle cx="88" cy="104" r="7" stroke="#2563eb" stroke-width="4"/>
+      <circle cx="28" cy="132" r="7" fill="#2563eb"/><circle cx="58" cy="132" r="7" fill="#2563eb"/><circle cx="88" cy="132" r="7" stroke="#2563eb" stroke-width="4"/>
+      <text x="-6" y="184" font-size="15" font-weight="500">Convert text into</text>
+      <text x="-8" y="206" font-size="15" font-weight="500">vector embeddings.</text>
+    </g>
+
+    <g transform="translate(348 112)" fill="#0f172a" font-family="Inter, Poppins, Arial, sans-serif">
+      <text x="0" y="0" font-size="16" font-weight="900">3. Vector Store</text>
+      <text x="22" y="24" font-size="16" font-weight="900">(Indexing)</text>
+      <ellipse cx="62" cy="70" rx="54" ry="20" fill="#f8fbff" stroke="#0f2c5c" stroke-width="3"/>
+      <path d="M8 70V132C8 143 32 152 62 152C92 152 116 143 116 132V70M8 101C8 112 32 121 62 121C92 121 116 112 116 101" stroke="#0f2c5c" stroke-width="3"/>
+      <circle cx="96" cy="98" r="4" fill="#2563eb"/><circle cx="96" cy="128" r="4" fill="#2563eb"/>
+      <text x="-4" y="184" font-size="15" font-weight="500">Store embeddings</text>
+      <text x="4" y="206" font-size="15" font-weight="500">for similarity search.</text>
+    </g>
+
+    <g transform="translate(542 112)" fill="#0f172a" font-family="Inter, Poppins, Arial, sans-serif">
+      <text x="0" y="0" font-size="16" font-weight="900">4. Retrieval</text>
+      <circle cx="48" cy="94" r="39" fill="#f8fbff" stroke="#0f2c5c" stroke-width="3"/>
+      <path d="M76 123L118 165" stroke="#0f2c5c" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="48" cy="94" r="27" stroke="#2563eb" stroke-width="4"/>
+      <text x="-8" y="184" font-size="15" font-weight="500">Retrieve relevant</text>
+      <text x="-12" y="206" font-size="15" font-weight="500">context per query.</text>
+    </g>
+
+    <g transform="translate(716 112)" fill="#0f172a" font-family="Inter, Poppins, Arial, sans-serif">
+      <text x="0" y="0" font-size="16" font-weight="900">5. LLM</text>
+      <text x="-24" y="24" font-size="16" font-weight="900">Generation</text>
+      <rect x="-18" y="52" width="76" height="76" rx="18" fill="#4aa382"/>
+      <text x="-3" y="102" fill="#ffffff" font-family="Inter, Poppins, Arial, sans-serif" font-size="42" font-weight="800">AI</text>
+      <text x="-44" y="184" font-size="15" font-weight="500">Generate accurate</text>
+      <text x="-40" y="206" font-size="15" font-weight="500">contextual output.</text>
+    </g>
+
+    <path d="M124 206H166M304 206H346M494 206H542M654 206H712" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+    <path d="M158 198L166 206L158 214M338 198L346 206L338 214M534 198L542 206L534 214M704 198L712 206L704 214" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M44 432V372M44 372H796V432" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="8 8"/>
+    <rect x="308" y="410" width="188" height="36" rx="6" fill="#2563eb"/>
+    <text x="338" y="433" fill="#ffffff" font-family="Inter, Poppins, Arial, sans-serif" font-size="15" font-weight="800">Feedback Loop</text>
+  </g>
+
+  <defs>
+    <filter id="shadow" x="330" y="98" width="170" height="196" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+</svg>

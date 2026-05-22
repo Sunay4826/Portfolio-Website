@@ -4,17 +4,17 @@
 export const profile = {
   name: "Sunay Revad",
   nickname: "",
-  role: "Software & Web Developer • DSA Enthusiast",
-  bio: "Undergraduate at DAIICT majoring in ICT, passionate about technology and innovation. My journey revolves around Software and Web Development with experience in NodeJS, ExpressJS, ReactJS, and C/C++. I thrive in collaborative environments, sharing knowledge and building solutions. I’m eager to explore new tools and technologies and believe in lifelong learning. My goal is to contribute to the tech community by developing solutions that inspire progress and make a positive impact.",
+  role: "Generative AI Software Developer • DSA Enthusiast",
+  bio: "B.Tech ICT student at DA-IICT with hands-on experience building production-grade full-stack applications and Generative AI systems. I have interned as a Generative AI Software Developer, shipping RESTful APIs, RBAC workflows, responsive dashboards, and end-to-end projects across AI finance tools, cloud-native blogging, and flight booking. I work across Next.js, React, Node.js, PostgreSQL, Cloudflare Workers, and LLM engineering with RAG, LangChain, and QLoRA fine-tuning.",
   location: "Gandhinagar, Gujarat",
   email: "sunayrevad2005@gmail.com",
-  phone: "9023931646",
-  website: "",
-  resumeUrl: "", // link to PDF or Google Drive
+  phone: "+91 9023931646",
+  website: "https://sunay4826.github.io/Portfolio-Website",
+  resumeUrl: "/Portfolio-Website/Sunay_Revad_Resume.pdf",
 
   hero: {
     headline: "Hi, I'm Sunay",
-    subheadline: "I build reliable software and modern web experiences.",
+    subheadline: "I build full-stack products and AI-assisted systems with reliable APIs, polished dashboards, and cloud deployments.",
     ctas: [
       { label: "Contact Me", href: "#Contact" },
       { label: "View Projects", href: "#Portofolio" },
@@ -38,13 +38,15 @@ export const profile = {
     "C",
     "C++",
     "JavaScript",
-    "Python (Basic)",
+    "TypeScript",
+    "Python",
     "SQL",
-    "HTML",
-    "CSS",
+    "HTML5",
+    "CSS3",
     
     // Developer Tools
-    "Git/GitHub",
+    "Git",
+    "GitHub",
     "Postman",
     "VS Code",
     "Linux Shell",
@@ -53,28 +55,38 @@ export const profile = {
     
     // Frameworks
     "React.js",
+    "Next.js",
     "Node.js",
     "Express.js",
+    "Hono",
     "Tailwind CSS",
-    "Bootstrap",
-    "Vite",
+    "shadcn/ui",
     
     // Databases & Cloud
     "MongoDB",
     "PostgreSQL",
-    "Firebase",
+    "Prisma ORM",
+    "Vercel",
+    "Cloudflare Workers",
+    "AWS S3",
     
     // Advanced Skills
+    "RAG",
+    "LangChain",
+    "HuggingFace",
+    "Gradio",
+    "QLoRA Fine-Tuning",
+    "LLM Agents",
+    "Multi-Modal AI",
     "Data Structures & Algorithms (DSA)",
     "MERN Stack Development",
     "Database Management System (DBMS)",
+    "Operating Systems",
     "Computer Networks",
-    "RESTful APIs",
+    "REST API Design",
     "JWT Authentication",
-    "Problem Solving",
-    "System Design",
+    "Role-Based Access Control",
   ],
 };
 
 export default profile;
-

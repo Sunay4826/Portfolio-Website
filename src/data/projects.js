@@ -1,7 +1,74 @@
 // Local projects data. Add or edit entries freely.
 // Images should go to /public/projects and be referenced as "/projects/<file>".
 
+const projectOrder = [
+  "brochure",
+  "ai-finance-platform",
+  "skylynx-flight-booking",
+  "movie-recommendation-system",
+  "remote-blogging-platform",
+  "advanced-pipify",
+  "cwg-dbms",
+  "todo-app",
+];
+
 export const projects = [
+  {
+    id: "brochure",
+    Title: "Brochure",
+    Description:
+      "Modern web app that transforms public websites into clean, printable brochures with fast flyer and smart RAG modes.",
+    Img: "/Portfolio-Website/projects/brochure.svg",
+    Link: "https://brochure-pearl-xi.vercel.app",
+    Github: "https://github.com/Sunay4826/brochure.git",
+    TechStack: [
+      "Next.js",
+      "TypeScript",
+      "Google Gemini",
+      "Tailwind CSS",
+      "Cheerio",
+      "Zod",
+      "RAG",
+      "Vercel",
+    ],
+    Features: [
+      "Built a RAG pipeline using Gemini and Cheerio that auto-selects relevant sub-pages.",
+      "Assembles a large grounded context window and generates structured markdown brochures.",
+      "Uses a two-pass LLM flow with system/user prompt separation for link selection and final copy.",
+      "Validates smart brochure output with Zod schema handling and deterministic Cheerio fallback.",
+      "Hardens user-supplied URLs by blocking private, loopback, and link-local IP ranges.",
+      "Runs on Next.js 16 App Router with server-side API routes and print-ready output.",
+    ],
+  },
+  {
+    id: "skylynx-flight-booking",
+    Title: "SkyLynx - Flight Booking System",
+    Description:
+      "Responsive travel booking platform for searching flights, viewing featured routes, managing profiles, and exploring recommended flights.",
+    Img: "/Portfolio-Website/projects/skylynx.svg",
+    Link: "https://skylynx.vercel.app",
+    Github: "https://github.com/Sunay4826/Flight_Booking.git",
+    TechStack: [
+      "React",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "React Router",
+      "React Hooks",
+      "Jest",
+      "React Testing Library",
+      "Vercel",
+    ],
+    Features: [
+      "Architected a MERN app supporting flight search, seat selection, and booking.",
+      "Designed concurrent user roles for admin, agent, and passenger workflows.",
+      "Exposed 15+ RESTful API endpoints for JWT authentication, flight search, and booking.",
+      "Verified frontend-backend integration through Postman-tested API coverage.",
+      "Produced system architecture documentation with UML class and sequence diagrams.",
+      "Built a responsive React interface for route discovery, recommendations, FAQs, and profiles.",
+    ],
+  },
   {
     id: "todo-app",
     Title: "ToDo App (with AI integration)",
@@ -19,14 +86,14 @@ export const projects = [
     Img: "/Portfolio-Website/projects/ai-finance-platform.jpeg",
     Link: "https://ai-finance-platform-imp.vercel.app/",
     Github: "https://github.com/Sunay4826/AI-finance-platform.git",
-    TechStack: ["Next.js", "Clerk", "Prisma", "PostgreSQL", "Tailwind CSS", "OpenAI", "Vercel"],
+    TechStack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Clerk", "Tailwind CSS", "shadcn/ui", "Google Gemini", "AWS S3", "Vercel"],
     Features: [
-      "User authentication with Clerk.",
-      "Transaction tracking and management.",
-      "Budget planning and monitoring.",
-      "AI-powered financial insights.",
-      "Responsive UI with Tailwind CSS.",
-      "Prisma + PostgreSQL for data layer.",
+      "Tracks transactions and budgets with AI-powered insights through Google Gemini.",
+      "Uses intelligent receipt scanning and auto-categorization to reduce manual data entry.",
+      "Models type-safe relational schemas with Prisma and PostgreSQL.",
+      "Stores receipt images securely in AWS S3 with pre-signed URLs and bucket-level policies.",
+      "Protects app flows with Clerk authentication and secured API routes.",
+      "Crafts responsive dashboards with Tailwind CSS and shadcn/ui in a serverless architecture.",
     ],
   },
   {
@@ -82,7 +149,6 @@ export const projects = [
     Link: "https://github.com/Sunay4826/CWS_DBMS",
     TechStack: ["Database Management", "System Design"],
   },
-];
+].sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id));
 
 export default projects;
-

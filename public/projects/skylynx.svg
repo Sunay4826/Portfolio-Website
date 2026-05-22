@@ -1,0 +1,27 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <g transform="translate(98 138)" stroke="#4169e1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M286 41C236 72 198 118 174 181C149 248 154 317 188 382" fill="none"/>
+    <path d="M177 181C123 188 79 221 48 279C17 337 17 397 48 459" fill="none"/>
+    <path d="M276 43C304 93 322 144 330 196" fill="none"/>
+    <path d="M330 49C374 96 397 150 399 212" fill="none"/>
+    <path d="M213 208C231 146 262 103 306 79" fill="none"/>
+    <path d="M306 79C333 131 349 180 353 226" fill="none"/>
+    <path d="M178 216C123 252 85 303 64 369" fill="none"/>
+    <path d="M201 254C252 230 302 230 351 255" fill="none"/>
+    <path d="M247 274C287 291 326 292 364 278" fill="none"/>
+    <path d="M365 278C397 303 428 316 458 317" fill="none"/>
+    <path d="M258 338C302 361 350 367 403 355" fill="none"/>
+    <path d="M403 355C380 394 345 422 299 438" fill="none"/>
+    <path d="M299 438C245 425 207 392 185 340" fill="none"/>
+    <path d="M185 340C145 364 111 395 83 433" fill="none"/>
+    <path d="M372 391C418 400 459 424 497 462" fill="none"/>
+    <path d="M208 154C188 130 163 109 132 91" fill="none"/>
+    <path d="M117 206C79 213 45 229 16 255" fill="none"/>
+  </g>
+
+  <g transform="translate(513 247)">
+    <text x="0" y="0" fill="#4169e1" font-family="Inter, Poppins, Arial, sans-serif" font-size="126" font-weight="800" letter-spacing="1">SkyLynx</text>
+    <text x="166" y="86" fill="#4169e1" font-family="Inter, Poppins, Arial, sans-serif" font-size="45" font-weight="400">Linking Skies</text>
+  </g>
+</svg>
