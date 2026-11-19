@@ -23,7 +23,7 @@ export const profile = {
 
   socials: {
     github: "https://github.com/Sunay4826",
-    linkedin: "https://www.linkedin.com/in/sunay-revad-564a22343/",
+    linkedin: "https://www.linkedin.com/in/sunay-revad8/",
     twitter: "",
     instagram: "",
     facebook: "",
@@ -48,6 +48,8 @@ export const profile = {
     "Git",
     "GitHub",
     "Postman",
+    "pytest",
+    "Jest",
     "VS Code",
     "Linux Shell",
     "PgAdmin",
@@ -59,6 +61,7 @@ export const profile = {
     "Node.js",
     "Express.js",
     "Hono",
+    "FastAPI",
     "Tailwind CSS",
     "shadcn/ui",
     
@@ -69,6 +72,9 @@ export const profile = {
     "Vercel",
     "Cloudflare Workers",
     "AWS S3",
+    "Docker",
+    "CI/CD",
+    "GitHub Actions",
     
     // Advanced Skills
     "RAG",
@@ -77,6 +83,9 @@ export const profile = {
     "Gradio",
     "QLoRA Fine-Tuning",
     "LLM Agents",
+    "MCP (Model Context Protocol)",
+    "LiteLLM",
+    "LLM Evaluation",
     "Multi-Modal AI",
     "Data Structures & Algorithms (DSA)",
     "MERN Stack Development",

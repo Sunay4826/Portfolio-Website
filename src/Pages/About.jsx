@@ -23,19 +23,19 @@ const skillGroups = [
   },
   {
     title: "Backend & APIs",
-    skills: ["Node.js", "Express.js", "Hono", "REST API Design", "JWT Authentication", "Role-Based Access Control"],
+    skills: ["Node.js", "Express.js", "Hono", "FastAPI", "REST API Design", "JWT Authentication", "Role-Based Access Control"],
   },
   {
     title: "Databases & Cloud",
-    skills: ["MongoDB", "PostgreSQL", "Prisma ORM", "Vercel", "Cloudflare Workers", "AWS S3"],
+    skills: ["MongoDB", "PostgreSQL", "Prisma ORM", "Vercel", "Cloudflare Workers", "AWS S3", "Docker"],
   },
   {
     title: "AI & LLM Engineering",
-    skills: ["RAG", "LangChain", "HuggingFace", "Gradio", "QLoRA Fine-Tuning", "LLM Agents", "Multi-Modal AI", "Google Gemini"],
+    skills: ["RAG", "LangChain", "HuggingFace", "Gradio", "QLoRA Fine-Tuning", "LLM Agents", "Multi-Modal AI", "Google Gemini", "MCP (Model Context Protocol)", "LiteLLM", "LLM Evaluation"],
   },
   {
     title: "Tools & CS Fundamentals",
-    skills: ["Git", "GitHub", "Postman", "VS Code", "Linux Shell", "DSA", "DBMS", "Operating Systems", "Computer Networks"],
+    skills: ["Git", "GitHub", "GitHub Actions", "CI/CD", "pytest", "Jest", "Postman", "VS Code", "Linux Shell", "DSA", "DBMS", "Operating Systems", "Computer Networks"],
   },
 ];
 

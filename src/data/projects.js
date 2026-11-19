@@ -3,6 +3,7 @@
 
 const projectOrder = [
   "brochure",
+  "calories-tracker",
   "ai-finance-platform",
   "skylynx-flight-booking",
   "movie-recommendation-system",
@@ -38,6 +39,34 @@ export const projects = [
       "Validates smart brochure output with Zod schema handling and deterministic Cheerio fallback.",
       "Hardens user-supplied URLs by blocking private, loopback, and link-local IP ranges.",
       "Runs on Next.js 16 App Router with server-side API routes and print-ready output.",
+    ],
+  },
+  {
+    id: "calories-tracker",
+    Title: "Calories Tracker",
+    Description:
+      "AI meal logging for Indian food: log a meal by photo, text or voice and get nutrients grounded in a real Indian food database.",
+    Img: "/Portfolio-Website/projects/calories-tracker.svg",
+    Link: "https://github.com/Sunay4826/Calories_Tracker",
+    Github: "https://github.com/Sunay4826/Calories_Tracker.git",
+    TechStack: [
+      "Python",
+      "FastAPI",
+      "Google Gemini",
+      "MCP",
+      "LiteLLM",
+      "MongoDB",
+      "pytest",
+      "Docker",
+      "GitHub Actions",
+    ],
+    Features: [
+      "Identifies dishes and portions from a photo, text or voice with structured JSON output from Gemini.",
+      "Grounds nutrients in the INDB Indian food database (1,014 dishes, 38 nutrients) and falls back to AI estimates for unreliable rows.",
+      "Lets users review and fix a meal before saving, with per-user and consensus-based learning from corrections.",
+      "Exposes meal logging, fixes and diary search as Model Context Protocol tools for AI agents.",
+      "Adds an LLM evaluation script, per-call telemetry (latency, tokens, cost) and provider switching via LiteLLM.",
+      "Ships with signed JWT auth, per-user rate limits, 49 automated tests, a Dockerfile and GitHub Actions CI.",
     ],
   },
   {
