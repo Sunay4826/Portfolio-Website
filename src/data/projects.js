@@ -46,12 +46,15 @@ export const projects = [
     Title: "Calories Tracker",
     Description:
       "AI meal logging for Indian food: log a meal by photo, text or voice and get nutrients grounded in a real Indian food database.",
-    Img: "/Portfolio-Website/projects/calories-tracker.svg",
+    Img: "/Portfolio-Website/projects/calories-tracker.jpg",
     Link: "https://github.com/Sunay4826/Calories_Tracker",
     Github: "https://github.com/Sunay4826/Calories_Tracker.git",
     TechStack: [
       "Python",
       "FastAPI",
+      "React",
+      "Tailwind CSS",
+      "Framer Motion",
       "Google Gemini",
       "MCP",
       "LiteLLM",
