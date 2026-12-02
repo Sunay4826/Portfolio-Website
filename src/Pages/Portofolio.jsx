@@ -164,12 +164,11 @@ export default function FullWidthTabs() {
             backgroundClip: 'text',
             WebkitTextFillColor: 'transparent'
           }}>
-            Portfolio Showcase
+            Projects
           </span>
         </h2>
         <p className="text-slate-400 max-w-2xl mx-auto text-sm md:text-base mt-2">
-          Explore my journey through projects, certifications, and technical expertise. 
-          Each section represents a milestone in my continuous learning path.
+          AI apps, full-stack products and backend systems I have built and shipped.
         </p>
       </div>
 
@@ -272,6 +271,8 @@ export default function FullWidthTabs() {
                       Title={project.Title}
                       Description={project.Description}
                       Link={project.Link}
+                      Github={project.Github}
+                      TechStack={project.TechStack}
                       id={project.id}
                     />
                   </div>

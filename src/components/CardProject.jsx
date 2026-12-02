@@ -1,83 +1,84 @@
-import { Link } from 'react-router-dom';
-import { ExternalLink, ArrowRight } from 'lucide-react';
+import { useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Github, ArrowRight } from "lucide-react";
 
-const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
-  // Handle kasus ketika ProjectLink kosong
-  const handleLiveDemo = (e) => {
-    if (!ProjectLink) {
-      console.log("ProjectLink kosong");
-      e.preventDefault();
-      alert("Live demo link is not available");
-    }
-  };
-  
-  const handleDetails = (e) => {
-    if (!id) {
-      console.log("ID kosong");
-      e.preventDefault();
-      alert("Project details are not available");
-    }
-  };
-  
+// Spotlight card (21st.dev style): a soft glow follows the cursor over the card.
+const CardProject = ({ Img, Title, Description, Link: liveLink, Github: repo, TechStack = [], id }) => {
+  const ref = useRef(null);
+  const [pos, setPos] = useState({ x: 0, y: 0, on: false });
+  const isRepo = liveLink && liveLink.includes("github.com");
 
   return (
-    <div className="group relative w-full">
-            
-      <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-slate-900/90 to-slate-800/90 backdrop-blur-lg border border-white/10 shadow-2xl transition-all duration-300 hover:shadow-purple-500/20">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 opacity-50 group-hover:opacity-70 transition-opacity duration-300"></div>
-    
-        <div className="relative p-5 z-10">
-          <div className="relative overflow-hidden rounded-lg">
-            <img
-              src={Img}
-              alt={Title}
-              className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
-            />
-          </div>
-          
-          <div className="mt-4 space-y-3">
-            <h3 className="text-xl font-semibold bg-gradient-to-r from-blue-200 via-purple-200 to-pink-200 bg-clip-text text-transparent">
-              {Title}
-            </h3>
-            
-            <p className="text-gray-300/80 text-sm leading-relaxed line-clamp-2">
-              {Description}
-            </p>
-            
-            <div className="pt-4 flex items-center justify-between">
-              {ProjectLink ? (
-                <a
-                href={ProjectLink || "#"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={handleLiveDemo}
-                  className="inline-flex items-center space-x-2 text-blue-400 hover:text-blue-300 transition-colors duration-200"
-                >
-                  <span className="text-sm font-medium">Live Demo</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              ) : (
-                <span className="text-gray-500 text-sm">Demo Not Available</span>
-              )}
-              
-     
+    <div
+      ref={ref}
+      onMouseMove={(e) => {
+        const r = ref.current.getBoundingClientRect();
+        setPos({ x: e.clientX - r.left, y: e.clientY - r.top, on: true });
+      }}
+      onMouseLeave={() => setPos((p) => ({ ...p, on: false }))}
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] transition-colors duration-300 hover:border-white/20"
+    >
+      <div
+        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        style={{
+          opacity: pos.on ? 1 : 0,
+          background: `radial-gradient(420px circle at ${pos.x}px ${pos.y}px, rgba(129,140,248,0.14), transparent 70%)`,
+        }}
+      />
 
-              {id ? (
-                <Link
-                  to={`/project/${id}`}
-                  onClick={handleDetails}
-                  className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/90 transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-purple-500/50"
-                >
-                  <span className="text-sm font-medium">Details</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              ) : (
-                <span className="text-gray-500 text-sm">Details Not Available</span>
-              )}
-            </div>
+      <Link to={`/project/${id}`} className="relative block overflow-hidden border-b border-white/10">
+        <img
+          src={Img}
+          alt={Title}
+          loading="lazy"
+          className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </Link>
+
+      <div className="relative flex flex-1 flex-col p-5">
+        <h3 className="text-lg font-semibold text-white">{Title}</h3>
+        <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-gray-400">{Description}</p>
+
+        {TechStack.length > 0 && (
+          <div className="mt-4 flex flex-wrap gap-1.5">
+            {TechStack.slice(0, 5).map((t) => (
+              <span key={t} className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-xs text-gray-300">
+                {t}
+              </span>
+            ))}
+            {TechStack.length > 5 && (
+              <span className="px-1 py-0.5 text-xs text-gray-500">+{TechStack.length - 5}</span>
+            )}
           </div>
-          
-          <div className="absolute inset-0 border border-white/0 group-hover:border-purple-500/50 rounded-xl transition-colors duration-300 -z-50"></div>
+        )}
+
+        <div className="mt-auto flex items-center gap-2 pt-5">
+          {liveLink && !isRepo && (
+            <a
+              href={liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-sm font-semibold text-[#030014] transition hover:bg-indigo-100"
+            >
+              Live <ArrowUpRight className="h-4 w-4" />
+            </a>
+          )}
+          {(repo || isRepo) && (
+            <a
+              href={repo || liveLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-sm text-gray-200 transition hover:border-white/30 hover:bg-white/[0.06]"
+            >
+              <Github className="h-4 w-4" /> Code
+            </a>
+          )}
+          <Link
+            to={`/project/${id}`}
+            className="ml-auto inline-flex items-center gap-1 text-sm text-gray-400 transition hover:text-white"
+          >
+            Details <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
       </div>
     </div>

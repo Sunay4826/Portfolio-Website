@@ -1,179 +1,135 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { Menu, X, Download } from "lucide-react";
 import profile from "../data/profile";
-import { Menu, X } from "lucide-react";
 
+// Floating pill navbar with a sliding active indicator (21st.dev "tubelight" style).
 const navItems = [
-    { href: "#Home", label: "Home" },
-    { href: "#About", label: "About" },
-    { href: "#Portofolio", label: "Portofolio" },
-    { href: "#Contact", label: "Contact" },
+  { id: "Home", label: "Home" },
+  { id: "About", label: "About" },
+  { id: "Experience", label: "Experience" },
+  { id: "Portofolio", label: "Projects" },
+  { id: "Contact", label: "Contact" },
 ];
 
 const Navbar = () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
-    const [activeSection, setActiveSection] = useState("Home");
+  const [active, setActive] = useState("Home");
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 20);
-            const sections = navItems.map(item => {
-                const section = document.querySelector(item.href);
-                if (section) {
-                    return {
-                        id: item.href.replace("#", ""),
-                        offset: section.offsetTop - 550,
-                        height: section.offsetHeight
-                    };
-                }
-                return null;
-            }).filter(Boolean);
-
-            const currentPosition = window.scrollY;
-            const active = sections.find(section => 
-                currentPosition >= section.offset && 
-                currentPosition < section.offset + section.height
-            );
-
-            if (active) {
-                setActiveSection(active.id);
-            }
-        };
-
-        window.addEventListener("scroll", handleScroll);
-        handleScroll();
-        return () => window.removeEventListener("scroll", handleScroll);
-    }, []);
-
-    useEffect(() => {
-        if (isOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'unset';
-        }
-    }, [isOpen]);
-
-    const scrollToSection = (e, href) => {
-        e.preventDefault();
-        const section = document.querySelector(href);
-        if (section) {
-            const top = section.offsetTop - 100;
-            window.scrollTo({
-                top: top,
-                behavior: "smooth"
-            });
-        }
-        setIsOpen(false);
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 20);
+      const y = window.scrollY + window.innerHeight * 0.35;
+      let current = "Home";
+      for (const item of navItems) {
+        const el = document.getElementById(item.id);
+        if (el && el.offsetTop <= y) current = item.id;
+      }
+      setActive(current);
     };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    return (
-        <nav
-        className={`fixed w-full top-0 z-50 transition-all duration-500 ${
-            isOpen
-                ? "bg-[#030014] opacity-100"
-                : scrolled
-                ? "bg-[#030014]/50 backdrop-blur-xl"
-                : "bg-transparent"
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
+
+  const go = (e, id) => {
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.offsetTop - 80, behavior: "smooth" });
+    setOpen(false);
+  };
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+      <nav
+        className={`mx-auto flex max-w-5xl items-center justify-between rounded-2xl border px-4 py-2.5 transition-all duration-300 ${
+          scrolled || open
+            ? "border-white/10 bg-[#07041a]/80 shadow-lg shadow-black/30 backdrop-blur-xl"
+            : "border-transparent bg-transparent"
         }`}
-    >
-        <div className="mx-auto px-4 sm:px-6 lg:px-[10%]">
-            <div className="flex items-center justify-between h-16">
-                {/* Logo */}
-                <div className="flex-shrink-0">
-                    <a
-                        href="#Home"
-                        onClick={(e) => scrollToSection(e, "#Home")}
-                        className="text-xl font-bold bg-gradient-to-r from-[#a855f7] to-[#6366f1] bg-clip-text text-transparent"
-                    >
-                        {profile.name || "Your Name"}
-                    </a>
-                </div>
-    
-                {/* Desktop Navigation */}
-                <div className="hidden md:block">
-                    <div className="ml-8 flex items-center space-x-8">
-                        {navItems.map((item) => (
-                            <a
-                                key={item.label}
-                                href={item.href}
-                                onClick={(e) => scrollToSection(e, item.href)}
-                                className="group relative px-1 py-2 text-sm font-medium"
-                            >
-                                <span
-                                    className={`relative z-10 transition-colors duration-300 ${
-                                        activeSection === item.href.substring(1)
-                                            ? "bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent font-semibold"
-                                            : "text-[#e2d3fd] group-hover:text-white"
-                                    }`}
-                                >
-                                    {item.label}
-                                </span>
-                                <span
-                                    className={`absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] transform origin-left transition-transform duration-300 ${
-                                        activeSection === item.href.substring(1)
-                                            ? "scale-x-100"
-                                            : "scale-x-0 group-hover:scale-x-100"
-                                    }`}
-                                />
-                            </a>
-                        ))}
-                    </div>
-                </div>
-    
-                {/* Mobile Menu Button */}
-                <div className="md:hidden">
-                    <button
-                        onClick={() => setIsOpen(!isOpen)}
-                        className={`relative p-2 text-[#e2d3fd] hover:text-white transition-transform duration-300 ease-in-out transform ${
-                            isOpen ? "rotate-90 scale-125" : "rotate-0 scale-100"
-                        }`}
-                    >
-                        {isOpen ? (
-                            <X className="w-6 h-6" />
-                        ) : (
-                            <Menu className="w-6 h-6" />
-                        )}
-                    </button>
-                </div>
-            </div>
-        </div>
-    
-        {/* Mobile Menu Overlay */}
-        <div
-            className={`md:hidden h-2/5 fixed inset-0 bg-[#030014] transition-all duration-300 ease-in-out ${
-                isOpen
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-[-100%] pointer-events-none"
-            }`}
-            style={{ top: "64px" }}
+      >
+        <a href="#Home" onClick={(e) => go(e, "Home")} className="text-base font-semibold tracking-tight text-white">
+          {profile.name}
+        </a>
+
+        <ul className="hidden items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1 md:flex">
+          {navItems.map((item) => (
+            <li key={item.id} className="relative">
+              <a
+                href={`#${item.id}`}
+                onClick={(e) => go(e, item.id)}
+                className={`relative z-10 block rounded-full px-4 py-1.5 text-sm transition-colors ${
+                  active === item.id ? "text-white" : "text-gray-400 hover:text-gray-200"
+                }`}
+              >
+                {item.label}
+              </a>
+              {active === item.id && (
+                <motion.span
+                  layoutId="nav-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  className="absolute inset-0 rounded-full bg-white/10"
+                >
+                  <span className="absolute -top-1 left-1/2 h-1 w-6 -translate-x-1/2 rounded-full bg-indigo-400 shadow-[0_0_12px_2px_rgba(129,140,248,0.7)]" />
+                </motion.span>
+              )}
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href={profile.resumeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden items-center gap-1.5 rounded-lg bg-white px-3 py-1.5 text-sm font-semibold text-[#030014] transition hover:bg-indigo-100 md:inline-flex"
         >
-            <div className="flex flex-col h-full">
-                <div className="px-4 py-6 space-y-4 flex-1 ">
-                    {navItems.map((item, index) => (
-                        <a
-                            key={item.label}
-                            href={item.href}
-                            onClick={(e) => scrollToSection(e, item.href)}
-                            className={`block px-4 py-3 text-lg font-medium transition-all duration-300 ease ${
-                                activeSection === item.href.substring(1)
-                                    ? "bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent font-semibold"
-                                    : "text-[#e2d3fd] hover:text-white"
-                            }`}
-                            style={{
-                                transitionDelay: `${index * 100}ms`,
-                                transform: isOpen ? "translateX(0)" : "translateX(50px)",
-                                opacity: isOpen ? 1 : 0,
-                            }}
-                        >
-                            {item.label}
-                        </a>
-                    ))}
-                </div>
-            </div>
-        </div>
-    </nav>
-    
-    );
+          <Download className="h-4 w-4" /> Resume
+        </a>
+
+        <button
+          onClick={() => setOpen((o) => !o)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          className="rounded-lg p-2 text-gray-300 hover:bg-white/10 md:hidden"
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </nav>
+
+      {open && (
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mx-auto mt-2 max-w-5xl rounded-2xl border border-white/10 bg-[#07041a]/95 p-2 backdrop-blur-xl md:hidden"
+        >
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              onClick={(e) => go(e, item.id)}
+              className={`block rounded-xl px-4 py-3 text-base ${
+                active === item.id ? "bg-white/10 text-white" : "text-gray-300"
+              }`}
+            >
+              {item.label}
+            </a>
+          ))}
+          <a
+            href={profile.resumeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-1 flex items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-base font-semibold text-[#030014]"
+          >
+            <Download className="h-4 w-4" /> Download resume
+          </a>
+        </motion.div>
+      )}
+    </header>
+  );
 };
 
 export default Navbar;

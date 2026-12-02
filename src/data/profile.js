@@ -4,9 +4,9 @@
 export const profile = {
   name: "Sunay Revad",
   nickname: "",
-  role: "Generative AI Software Developer • DSA Enthusiast",
-  bio: "B.Tech ICT student at DA-IICT with hands-on experience building production-grade full-stack applications and Generative AI systems. I have interned as a Generative AI Software Developer, shipping RESTful APIs, RBAC workflows, responsive dashboards, and end-to-end projects across AI finance tools, cloud-native blogging, and flight booking. I work across Next.js, React, Node.js, PostgreSQL, Cloudflare Workers, and LLM engineering with RAG, LangChain, and QLoRA fine-tuning.",
-  location: "Gandhinagar, Gujarat",
+  role: "Software Developer • AI & Backend",
+  bio: "Software Developer at Lexicon Group (Multifit Wellness) in Pune and a B.Tech ICT graduate from DA-IICT. I build Python/FastAPI backends, MongoDB analytics and an on-device AI posture check for the Wellis enterprise wellness platform. Before that I shipped MERN features at Envisage Infotech for a school platform with 500+ users. On the side I build LLM apps with RAG, MCP agents and evals, and I have solved 400+ DSA problems.",
+  location: "Pune, India · open to Ahmedabad / remote",
   email: "sunayrevad2005@gmail.com",
   phone: "+91 9023931646",
   website: "https://sunay4826.github.io/Portfolio-Website",
@@ -14,7 +14,7 @@ export const profile = {
 
   hero: {
     headline: "Hi, I'm Sunay",
-    subheadline: "I build full-stack products and AI-assisted systems with reliable APIs, polished dashboards, and cloud deployments.",
+    subheadline: "Software Developer at Lexicon Group. I build Python/FastAPI services, MongoDB analytics and an on-device AI posture check for an enterprise wellness platform, plus LLM apps with RAG, MCP agents and evals.",
     ctas: [
       { label: "Contact Me", href: "#Contact" },
       { label: "View Projects", href: "#Portofolio" },

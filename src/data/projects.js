@@ -2,9 +2,9 @@
 // Images should go to /public/projects and be referenced as "/projects/<file>".
 
 const projectOrder = [
-  "brochure",
   "calories-tracker",
   "ai-finance-platform",
+  "brochure",
   "skylynx-flight-booking",
   "movie-recommendation-system",
   "remote-blogging-platform",
